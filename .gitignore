@@ -58,6 +58,7 @@ phase2_execution_comparison_results/
 kospi200_tv10b_ema_reliability/
 kospi200_tv10b_phase2_validation/
 kospi200_tv10b_validation/
+_archive/
 
 # --- Misc local scratch ---
 Untitled
@@ -66,3 +67,4 @@ Untitled/
 *.tmp
 *.bak
 .cache/
+_cleanup_reorg.ps1

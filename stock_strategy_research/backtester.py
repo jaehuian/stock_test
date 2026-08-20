@@ -192,7 +192,7 @@ def _portfolio_equity_at_open(
     return equity
 
 
-def _add_market_volatility_columns(market: pd.DataFrame) -> pd.DataFrame:
+def add_market_volatility_columns(market: pd.DataFrame) -> pd.DataFrame:
     if "market_adx14" in market.columns:
         return market
     close = market["market_proxy"].astype(float)
@@ -213,6 +213,10 @@ def _add_market_volatility_columns(market: pd.DataFrame) -> pd.DataFrame:
     )
     market["market_adx14"] = calculate_adx(ohlc, 14).to_numpy()
     return market
+
+
+# Backward-compatible alias for older runners.
+_add_market_volatility_columns = add_market_volatility_columns
 
 
 def build_market_filter(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:

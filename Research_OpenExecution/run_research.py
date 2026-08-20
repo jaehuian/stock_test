@@ -32,14 +32,12 @@ from open_execution_research.config import (  # noqa: E402
 from open_execution_research.dataset import enrich_research_data  # noqa: E402
 from open_execution_research.engine import run_research_case  # noqa: E402
 from open_execution_research.report import build_final_report  # noqa: E402
-from run_kospi200_tv10b_ema_reliability import (  # noqa: E402
-    add_market_filter_inputs,
-)
-from run_kospi200_tv10b_final_validation import (  # noqa: E402
-    load_precomputed_case,
-)
 from stock_strategy_research.backtester import (  # noqa: E402
-    _add_market_volatility_columns,
+    add_market_volatility_columns,
+)
+from stock_strategy_research.precomputed import (  # noqa: E402
+    add_market_filter_inputs,
+    load_precomputed_case,
 )
 
 
@@ -156,7 +154,7 @@ def main() -> None:
         args.data_dir,
     )
     market_filter = add_market_filter_inputs(frames, market_filter)
-    market_filter = _add_market_volatility_columns(market_filter)
+    market_filter = add_market_volatility_columns(market_filter)
 
     pd.DataFrame([asdict(case) for case in cases]).to_csv(
         args.results_dir / "strategy_definitions.csv",

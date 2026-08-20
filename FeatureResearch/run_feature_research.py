@@ -29,9 +29,11 @@ from feature_research.walk_forward import (  # noqa: E402
     build_static_feature_score,
     build_walk_forward_scores,
 )
-from run_kospi200_tv10b_ema_reliability import add_market_filter_inputs  # noqa: E402
-from run_kospi200_tv10b_final_validation import load_precomputed_case  # noqa: E402
-from stock_strategy_research.backtester import _add_market_volatility_columns  # noqa: E402
+from stock_strategy_research.backtester import add_market_volatility_columns  # noqa: E402
+from stock_strategy_research.precomputed import (  # noqa: E402
+    add_market_filter_inputs,
+    load_precomputed_case,
+)
 from stock_strategy_research.data import load_price_csv  # noqa: E402
 
 
@@ -375,7 +377,7 @@ def main() -> None:
     )
     frames = _add_open_prices(frames, config.data_dir)
     market_filter = add_market_filter_inputs(frames, market_filter)
-    market_filter = _add_market_volatility_columns(market_filter)
+    market_filter = add_market_volatility_columns(market_filter)
 
     valid_score_dates = (
         walk_scores.loc[
