@@ -1,0 +1,68 @@
+# --- Secrets & local credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secret*
+*token*.json
+config.local.*
+secrets/
+.secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+.cursor/
+
+# --- Local market data (large / redistributable risk) ---
+stock_data/
+FeatureResearch/data/
+**/data/external/
+*.parquet
+
+# --- Backtest / research outputs ---
+**/results/
+stock_results/
+final_strategy_results/
+hybrid_deep_analysis/
+hybrid_universe_results/
+live_strategy_comparison_results/
+phase2_best_results/
+phase2_best_realistic_cost_results/
+phase2_execution_comparison_results/
+kospi200_tv10b_ema_reliability/
+kospi200_tv10b_phase2_validation/
+kospi200_tv10b_validation/
+
+# --- Misc local scratch ---
+Untitled
+Untitled/
+*.log
+*.tmp
+*.bak
+.cache/
